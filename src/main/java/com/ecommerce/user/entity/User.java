@@ -27,6 +27,9 @@ public class User {
     @Column(nullable = false, length = 30)
     private String role = "ROLE_USER";
 
+    @Column(nullable = false)
+    private boolean active = true;
+
     protected User() {
     }
 
@@ -54,5 +57,21 @@ public class User {
 
     public String getRole() {
         return role;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void updateProfile(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public void changePassword(String encodedPassword) {
+        this.password = encodedPassword;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

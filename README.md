@@ -87,6 +87,18 @@ Send the access token for protected endpoints:
 Authorization: Bearer <access-token>
 ```
 
+## User Management Endpoints
+
+| Method | Endpoint | Purpose | Access |
+|---|---|---|---|
+| `GET` | `/api/v1/users/me` | Get current user profile | Authenticated |
+| `PUT` | `/api/v1/users/me` | Update current user profile | Authenticated |
+| `PATCH` | `/api/v1/users/me/password` | Change password | Authenticated |
+| `DELETE` | `/api/v1/users/me` | Deactivate current account | Authenticated |
+| `GET` | `/api/v1/users/{id}` | Get user by ID | Admin |
+| `GET` | `/api/v1/users` | Get all users | Admin |
+| `PATCH` | `/api/v1/users/{id}/status` | Activate or deactivate a user | Admin |
+
 ## Tests
 
 ```powershell

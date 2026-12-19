@@ -75,6 +75,9 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse refresh(String email) {
         User user = userRepository.findByEmail(normalizeEmail(email))
                 .orElseThrow(() -> new BadRequestException("User account no longer exists"));
+        if (!user.isActive()) {
+            throw new BadRequestException("User account is inactive");
+        }
         var userDetails = userDetailsService.loadUserByUsername(user.getEmail());
         return new AuthResponse(jwtService.generateToken(userDetails), toUserResponse(user));
     }
